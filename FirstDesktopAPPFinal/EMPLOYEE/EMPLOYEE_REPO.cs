@@ -11,7 +11,6 @@ namespace OOP_Project.EMPLOYEE
 {
     internal class EMPLOYEE_REPO
     {
-        private string path = "C:\\Users\\ViNCENZO\\Documents\\University\\EmployeeData.txt";
         public readonly string dbconnection =
     "Server=VINCENZO;Database=PMS_Database;Trusted_Connection=True;TrustServerCertificate=True;";
         public void saveInFile(EMPLOYEE_MODEL data)

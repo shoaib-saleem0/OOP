@@ -12,7 +12,6 @@ namespace OOP_Project.PROJECTS
 {
     internal class Projects_Repository
     {
-        private string path = "C:\\Users\\ViNCENZO\\Documents\\University\\ProjectsData.txt";
         string dbconnection = "Server=VINCENZO;Database=PMS_Database;Trusted_Connection=True;TrustServerCertificate=True;";
 
         public void saveInFile(Projects_Model data)

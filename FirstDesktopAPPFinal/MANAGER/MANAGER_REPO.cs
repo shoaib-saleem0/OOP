@@ -13,7 +13,6 @@ namespace OOP_Project.MANAGER
 {
     internal class MANAGER_REPO
     {
-        private string path = "C:\\Users\\ViNCENZO\\Documents\\University\\Data.txt";
         string dbconnection = "Server=VINCENZO;Database=PMS_Database;Trusted_Connection=True;TrustServerCertificate=True;";
         public void saveInFile(ManagerModel data)
         {
