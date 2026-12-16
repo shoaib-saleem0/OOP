@@ -13,12 +13,14 @@ namespace FirstDesktopAPPFinal.Common
     public partial class SelectEmployee : Form
     {
         string EmployeeName;
+        string Title;
         EMPLOYEE_LOGIC _employeelogic = new EMPLOYEE_LOGIC();
         public SelectEmployee(string employeename)
         {
             EmployeeName = employeename;
             InitializeComponent();
             Employeeloaddaata();
+            ProgressLoadData();
         }
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
@@ -87,14 +89,41 @@ namespace FirstDesktopAPPFinal.Common
         {
             panel3.Visible = true;
             panel3.BringToFront();
+            EmployeesProjects.BringToFront();
         }
 
         private void button8_Click(object sender, EventArgs e)
         {
+
+
+
+
+            _employeelogic.markascomplete(Title, EmployeeName);
+        }
+        private void ProgressLoadData()
+        {
             List<Projects_Model> list = _employeelogic.EmployeesProjects(EmployeeName);
-            dataGridView1.DataSource = null;
-            dataGridView1.DataSource = 
-            string title = dataGridView1.SelectedRows[0].Cells["Title"].Value.ToString();
+            ProgeressGridView.DataSource = null;
+            ProgeressGridView.DataSource = list;
+        }
+
+        private void ProgeressGridView_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                string title = ProgeressGridView.Rows[e.RowIndex].Cells["Title"].Value.ToString();
+                Title = title;
+            }
+        }
+
+        private void button9_Click(object sender, EventArgs e)
+        {
+            _employeelogic.markasPending(Title, EmployeeName);
+        }
+
+        private void panel4_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

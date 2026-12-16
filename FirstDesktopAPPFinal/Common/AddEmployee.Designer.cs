@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            button2 = new Button();
             label6 = new Label();
             button1 = new Button();
             designationTextBox = new TextBox();
@@ -40,7 +41,6 @@
             label3 = new Label();
             label2 = new Label();
             label1 = new Label();
-            button2 = new Button();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -64,6 +64,19 @@
             panel1.Size = new Size(564, 378);
             panel1.TabIndex = 10;
             // 
+            // button2
+            // 
+            button2.BackColor = Color.Transparent;
+            button2.FlatStyle = FlatStyle.Flat;
+            button2.ForeColor = Color.MediumSlateBlue;
+            button2.Location = new Point(9, 337);
+            button2.Name = "button2";
+            button2.Size = new Size(94, 29);
+            button2.TabIndex = 6;
+            button2.Text = "Go Back";
+            button2.UseVisualStyleBackColor = false;
+            button2.Click += button2_Click;
+            // 
             // label6
             // 
             label6.AutoSize = true;
@@ -83,9 +96,10 @@
             button1.Location = new Point(234, 303);
             button1.Name = "button1";
             button1.Size = new Size(94, 29);
-            button1.TabIndex = 19;
+            button1.TabIndex = 5;
             button1.Text = "Add Employee";
             button1.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click_1;
             // 
             // designationTextBox
             // 
@@ -94,7 +108,7 @@
             designationTextBox.Location = new Point(359, 259);
             designationTextBox.Name = "designationTextBox";
             designationTextBox.Size = new Size(183, 20);
-            designationTextBox.TabIndex = 10;
+            designationTextBox.TabIndex = 4;
             // 
             // emailTextBox
             // 
@@ -103,7 +117,7 @@
             emailTextBox.Location = new Point(66, 260);
             emailTextBox.Name = "emailTextBox";
             emailTextBox.Size = new Size(199, 20);
-            emailTextBox.TabIndex = 11;
+            emailTextBox.TabIndex = 3;
             // 
             // nameTextBox
             // 
@@ -112,7 +126,7 @@
             nameTextBox.Location = new Point(359, 170);
             nameTextBox.Name = "nameTextBox";
             nameTextBox.Size = new Size(183, 20);
-            nameTextBox.TabIndex = 12;
+            nameTextBox.TabIndex = 2;
             // 
             // employeeidTextbox
             // 
@@ -121,14 +135,14 @@
             employeeidTextbox.Location = new Point(100, 174);
             employeeidTextbox.Name = "employeeidTextbox";
             employeeidTextbox.Size = new Size(148, 20);
-            employeeidTextbox.TabIndex = 13;
+            employeeidTextbox.TabIndex = 1;
             // 
             // label5
             // 
             label5.AutoSize = true;
             label5.BackColor = Color.Transparent;
             label5.ForeColor = Color.Indigo;
-            label5.Location = new Point(271, 259);
+            label5.Location = new Point(270, 259);
             label5.Name = "label5";
             label5.Size = new Size(89, 20);
             label5.TabIndex = 18;
@@ -178,19 +192,6 @@
             label1.Size = new Size(90, 20);
             label1.TabIndex = 14;
             label1.Text = "EmployeeID";
-            // 
-            // button2
-            // 
-            button2.BackColor = Color.Transparent;
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.ForeColor = Color.MediumSlateBlue;
-            button2.Location = new Point(9, 337);
-            button2.Name = "button2";
-            button2.Size = new Size(94, 29);
-            button2.TabIndex = 21;
-            button2.Text = "Go Back";
-            button2.UseVisualStyleBackColor = false;
-            button2.Click += button2_Click;
             // 
             // AddEmployee
             // 

@@ -11,6 +11,10 @@ namespace OOP_Project.EMPLOYEE
     {
         EMPLOYEE_REPO _employeerepo = new EMPLOYEE_REPO();
         Projects_Repository _projectsrepo = new Projects_Repository();
+        public void saveemployee(EMPLOYEE_MODEL employee)
+        {
+            _employeerepo.saveInFile(employee);
+        }
 
         public List<Projects_Model> EmployeesProjects(string employeename)
         {
@@ -90,15 +94,29 @@ namespace OOP_Project.EMPLOYEE
             }
             return searched;
         }
-        public void markascomplete(string choice, string complete)
+        public void markascomplete(string choice,string employeename)
         {
             int index = 0;
             List<Projects_Model> list = readprojectsdata();
             foreach (Projects_Model model in list)
             {
-                if(model.Title == choice)
+                if(model.EmployeeName == employeename && model.Title == choice)
                 {
                     list[index].Status = "Complete";
+                }
+                index++;
+            }
+            saveprojectsdata(list);
+        }
+        public void markasPending(string choice, string employeename)
+        {
+            int index = 0;
+            List<Projects_Model> list = readprojectsdata();
+            foreach (Projects_Model model in list)
+            {
+                if (model.EmployeeName == employeename && model.Title == choice)
+                {
+                    list[index].Status = "Pending";
                 }
                 index++;
             }

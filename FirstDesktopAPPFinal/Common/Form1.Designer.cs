@@ -214,6 +214,7 @@
             Controls.Add(button1);
             Controls.Add(label2);
             Controls.Add(menuStrip1);
+            FormBorderStyle = FormBorderStyle.None;
             MainMenuStrip = menuStrip1;
             Name = "Form1";
             Text = "PROJECT MANAGEMENT SYSTEM";

@@ -38,6 +38,7 @@
             panel2 = new Panel();
             label1 = new Label();
             pictureBox1 = new PictureBox();
+            label2 = new Label();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -165,12 +166,24 @@
             pictureBox1.TabIndex = 5;
             pictureBox1.TabStop = false;
             // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.BackColor = Color.Transparent;
+            label2.ForeColor = SystemColors.ActiveBorder;
+            label2.Location = new Point(404, 189);
+            label2.Name = "label2";
+            label2.Size = new Size(200, 20);
+            label2.TabIndex = 9;
+            label2.Text = "Select an Option to Continue";
+            // 
             // AdminMenu
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = Properties.Resources._316569;
             ClientSize = new Size(800, 450);
+            Controls.Add(label2);
             Controls.Add(panel2);
             Controls.Add(panel1);
             Controls.Add(employeeButton);
@@ -200,5 +213,6 @@
         private Panel panel2;
         private Label label1;
         private PictureBox pictureBox1;
+        private Label label2;
     }
 }

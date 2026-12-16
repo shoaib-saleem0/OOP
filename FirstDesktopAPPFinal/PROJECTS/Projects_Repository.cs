@@ -5,17 +5,32 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.Data.SqlClient;
+using System.Reflection;
 
 namespace OOP_Project.PROJECTS
 {
     internal class Projects_Repository
     {
         private string path = "C:\\Users\\ViNCENZO\\Documents\\University\\ProjectsData.txt";
+        string dbconnection = "Server=VINCENZO;Database=PMS_Database;Trusted_Connection=True;TrustServerCertificate=True;";
+
         public void saveInFile(Projects_Model data)
         {
-            using (StreamWriter File = new StreamWriter(path, true))
+            using (SqlConnection Conn = new SqlConnection(dbconnection))
             {
-                File.WriteLine(data.ToString());
+                string query = "INSERT INTO dbo.Projects (Title,Tasks,Deadline,Priority,Status,Note,EmployeeName)" +
+                     "VALUES (@Title,@Tasks,@Deadline,@Priority,@Status,@Note,@EmployeeName)";
+                SqlCommand cmd = new SqlCommand(query,Conn);
+                cmd.Parameters.AddWithValue("@Title",data.Title);
+                cmd.Parameters.AddWithValue("@Tasks", data.Tasks);
+                cmd.Parameters.AddWithValue("@Deadline", data.Deadline);
+                cmd.Parameters.AddWithValue("@Priority", data.Priority);
+                cmd.Parameters.AddWithValue("@Status", data.Status);
+                cmd.Parameters.AddWithValue("@Note", data.Note);
+                cmd.Parameters.AddWithValue("@EmployeeName", data.EmployeeName);
+                Conn.Open();
+                cmd.ExecuteNonQuery();
             }
 
         }
@@ -30,19 +45,22 @@ namespace OOP_Project.PROJECTS
         public List<Projects_Model> ReadAllData()
         {
             List<Projects_Model> models = new List<Projects_Model>();
-            using (StreamReader file = new StreamReader(path))
+            using (SqlConnection Conn = new SqlConnection(dbconnection))
             {
-                string line = "";
-                while ((line = file.ReadLine()) != null)
+                string query = "SELECT Title,Tasks,Deadline,Priority,Status,Note,EmployeeName FROM dbo.Projects";
+                SqlCommand cmd = new SqlCommand(query,Conn);
+                Conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+                while (reader.Read())
                 {
-                    string[] ALL = line.Split(',');
-                    string title = ALL[0];
-                    string tasks = ALL[1];
-                    int deadline =int.Parse(ALL[2]);
-                    string priority = ALL[3];
-                    string status = ALL[4];
-                    string employeename=ALL[5];
-                    string Notes = ALL[6];
+                    string title = reader["Title"].ToString();
+                    string tasks = reader["Tasks"].ToString();
+                    int deadline =int.Parse(reader["Deadline"].ToString());
+                    string priority = reader["Priority"].ToString();
+                    string status = reader["Status"].ToString();
+                    string Notes = reader["Note"].ToString();
+                    string employeename= reader["EmployeeName"].ToString();
+                    
 
                     Projects_Model data = new Projects_Model(title, tasks, deadline, priority, status,employeename,Notes);
                     models.Add(data);

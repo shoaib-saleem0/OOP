@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            button2 = new Button();
             button1 = new Button();
             employeeMenu = new Button();
             EmployeeGridview = new DataGridView();
@@ -39,7 +40,6 @@
             panel2 = new Panel();
             label1 = new Label();
             pictureBox1 = new PictureBox();
-            button2 = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)EmployeeGridview).BeginInit();
             panel2.SuspendLayout();
@@ -56,6 +56,19 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(201, 447);
             panel1.TabIndex = 1;
+            // 
+            // button2
+            // 
+            button2.BackColor = Color.Transparent;
+            button2.FlatStyle = FlatStyle.Flat;
+            button2.ForeColor = Color.MediumSlateBlue;
+            button2.Location = new Point(0, 385);
+            button2.Name = "button2";
+            button2.Size = new Size(201, 29);
+            button2.TabIndex = 4;
+            button2.Text = "Go Back";
+            button2.UseVisualStyleBackColor = false;
+            button2.Click += button2_Click_1;
             // 
             // button1
             // 
@@ -175,19 +188,6 @@
             pictureBox1.TabIndex = 5;
             pictureBox1.TabStop = false;
             // 
-            // button2
-            // 
-            button2.BackColor = Color.Transparent;
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.ForeColor = Color.MediumSlateBlue;
-            button2.Location = new Point(0, 385);
-            button2.Name = "button2";
-            button2.Size = new Size(201, 29);
-            button2.TabIndex = 4;
-            button2.Text = "Go Back";
-            button2.UseVisualStyleBackColor = false;
-            button2.Click += button2_Click_1;
-            // 
             // AdminEmployees
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -201,6 +201,7 @@
             Controls.Add(refreshButton);
             Controls.Add(EmployeeGridview);
             Controls.Add(panel1);
+            FormBorderStyle = FormBorderStyle.None;
             Name = "AdminEmployees";
             Text = "AdminEmployees";
             panel1.ResumeLayout(false);

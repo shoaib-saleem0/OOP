@@ -42,5 +42,10 @@ namespace FirstDesktopAPPFinal.Common
             SelectEmployee screen = new SelectEmployee(EmployeeName);
             screen.Show();
         }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

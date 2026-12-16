@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Data.SqlTypes;
@@ -13,12 +14,22 @@ namespace OOP_Project.MANAGER
     internal class MANAGER_REPO
     {
         private string path = "C:\\Users\\ViNCENZO\\Documents\\University\\Data.txt";
+        string dbconnection = "Server=VINCENZO;Database=PMS_Database;Trusted_Connection=True;TrustServerCertificate=True;";
         public void saveInFile(ManagerModel data)
         {
-            using (StreamWriter File = new StreamWriter(path, true))
+            using (SqlConnection Conn = new SqlConnection())
             {
-                File.WriteLine(data);
+                string query = "INSERT INTO dbo.Manager (Admin,Pass,Name) VALUES (@Admin,@Pass,@Name)";
+
+                SqlCommand cmd = new SqlCommand(query,Conn);
+
+                cmd.Parameters.AddWithValue("@Admin",data.getAdmin());
+                cmd.Parameters.AddWithValue("@Pass",data.getPass());
+                cmd.Parameters.AddWithValue("@Name",data.Name);
+                Conn.Open();
+                cmd.ExecuteNonQuery();
             }
+            
             
         }
         public void SaveAllData(List<ManagerModel> managermodel)
@@ -31,20 +42,20 @@ namespace OOP_Project.MANAGER
         public List<ManagerModel> ReadAllData()
         {
             List<ManagerModel> managermodel = new List<ManagerModel>();
-            using (StreamReader file = new StreamReader(path))
+            using (SqlConnection Conn = new SqlConnection(dbconnection))
             {
-                string line = "";
-                while ((line = file.ReadLine()) != null)
+                string query = "SELECT Admin,Pass,Name FROM dbo.Manager";
+
+                SqlCommand cmd = new SqlCommand(query, Conn);
+                Conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+                while(reader.Read())
                 {
-                    string[] ALL = line.Split(',');
-                    string title = ALL[0];
-                    string tasks = ALL[1];
-                    string deadline = ALL[2];
-                    string priority = ALL[3];
-                    string status = ALL[4];
-                       
-                    ManagerModel data = new ManagerModel();
-                    managermodel.Add(data);
+                    string admin = reader["Admin"].ToString();
+                    string pass = reader["Pass"].ToString();
+                    string name = reader["Name"].ToString();
+                    ManagerModel model = new ManagerModel();
+                    managermodel.Add(model);
                 }
                 
                 
