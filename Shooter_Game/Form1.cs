@@ -18,7 +18,7 @@ namespace Shooter_Game
         PictureBox enemyblue;
         string blackenemyDirection = "MovingRight";
         string blueenemyDirection = "MovingLeft";
-        int enemyBlackTimeToFire = 5;
+        int enemyBlackTimeToFire = 5; 
         int enemyBlueTimeToFire = 8;
         int enemyBlackLastTimeToFire = 0;
         int enemyBlueLastTimeToFire = 0;
